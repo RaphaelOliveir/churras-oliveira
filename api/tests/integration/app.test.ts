@@ -1,4 +1,4 @@
-import { buildApp } from '../../src/app';
+import { buildApp } from '@/app';
 
 describe('App', () => {
   it('should initialize and have swagger documentation', async () => {

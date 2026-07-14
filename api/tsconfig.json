@@ -10,7 +10,10 @@
     "forceConsistentCasingInFileNames": true,
     "moduleResolution": "Node16",
     "isolatedModules": true,
-    "types": ["jest"]
+    "types": ["jest"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src/**/*", "tests/**/*"]
 }

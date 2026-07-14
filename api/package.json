@@ -5,10 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "jest",
-    "build": "tsc",
+    "build": "tsc && tsc-alias",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "dev": "ts-node-dev --respawn --transpile-only src/app.ts"
+    "dev": "ts-node-dev -r tsconfig-paths/register --respawn --transpile-only src/app.ts"
   },
   "keywords": [],
   "author": "",
@@ -32,6 +32,8 @@
     "prettier": "^3.9.5",
     "ts-jest": "^29.4.11",
     "ts-node-dev": "^2.0.0",
+    "tsc-alias": "^1.9.1",
+    "tsconfig-paths": "^4.2.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.64.0"
   }

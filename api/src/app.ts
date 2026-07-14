@@ -1,7 +1,7 @@
 import fastify from 'fastify';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
-import { setupDatabase } from './database/connection';
+import { setupDatabase } from '@/database/connection';
 
 export async function buildApp() {
   const app = fastify({ logger: false });
