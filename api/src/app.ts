@@ -2,6 +2,9 @@ import fastify from 'fastify';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import { setupDatabase } from '@/database/connection';
+import { errorHandler } from '@/shared/error-handler';
+import { eventRoutes } from '@/routes/event.routes';
+import { participantRoutes } from '@/routes/participant.routes';
 
 export async function buildApp() {
   const app = fastify({ logger: false });
@@ -20,6 +23,11 @@ export async function buildApp() {
   await app.register(swaggerUi, {
     routePrefix: '/documentation',
   });
+
+  app.setErrorHandler(errorHandler);
+  
+  app.register(eventRoutes, { prefix: '/events' });
+  app.register(participantRoutes, { prefix: '/events/:eventId/participants' });
 
   await setupDatabase();
 

@@ -1,8 +1,9 @@
+import 'dotenv/config';
 import { Sequelize } from 'sequelize';
 
 export const sequelize = new Sequelize({
   dialect: 'sqlite',
-  storage: ':memory:',
+  storage: process.env.DB_PATH ?? ':memory:',
   logging: false,
 });
 
